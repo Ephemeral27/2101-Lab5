@@ -126,8 +126,56 @@ public final class BinarySearchTree<E> {
      */
     public boolean remove(E value) {
         // TODO T2 tree deletion: follow the task contract in the handout.
-        throw new UnsupportedOperationException("T2 tree deletion not implemented");
-    }
+            Objects.requireNonNull(value);
+
+            Node<E> current = root;
+            Node<E> parent = null;
+
+            // 1. Find the node to remove
+            while (current != null) {
+                int order = comparator.compare(value, current.value);
+
+                if (order == 0) break;
+
+                parent = current;
+                current = order < 0 ? current.left : current.right;
+            }
+
+            // 2. Value not found
+            if (current == null) return false;
+
+            // 3. Handle a node with two children
+            if (current.left != null && current.right != null) {
+                Node<E> successorParent = current;
+                Node<E> successor = current.right;
+
+                while (successor.left != null) {
+                    successorParent = successor;
+                    successor = successor.left;
+                }
+
+                current.value = successor.value;
+                parent = successorParent;
+                current = successor;
+            }
+
+            // 4. Handle zero or one child
+            Node<E> child = current.left != null
+                    ? current.left : current.right;
+
+            // 5. Reconnect the parent
+            if (parent == null) {
+                root = child;
+            } else if (parent.left == current) {
+                parent.left = child;
+            } else {
+                parent.right = child;
+            }
+
+            // 6. Update size
+            size--;
+            return true;
+        }
 
     /**
      * Traverses left, root, right with an explicit stack.
