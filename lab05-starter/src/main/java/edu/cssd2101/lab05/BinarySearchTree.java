@@ -225,7 +225,39 @@ public final class BinarySearchTree<E> {
      */
     public List<E> preOrder() {
         // TODO T3 preorder: follow the task contract in the handout.
-        throw new UnsupportedOperationException("T3 preorder not implemented");
+
+        List<E> result = new ArrayList<>(size);
+        ArrayDeque<Node<E>> stack = new ArrayDeque<>();
+        ArrayDeque<Node<E>> queue = new ArrayDeque<>();
+        Node<E> current = root;
+        Node<E> value = null;
+        if (root != null){
+            stack.push(root);
+        }
+        while (!stack.isEmpty()){
+            //pop stack
+            value = stack.pop();
+            //put item into queue
+            queue.offer(value);
+            //put right child into stack1
+            if (value.right !=null) {
+                stack.push(value.right);
+            }
+            //put left child into stack1
+            if (value.left !=null) {
+                stack.push(value.left);
+            }
+        }
+        while (!queue.isEmpty()){
+            //pop stack2
+            //stack2.pop();
+            //put into result
+            result.add(queue.poll().value);
+        }
+        return List.copyOf(result);
+        //ends here
+
+        //throw new UnsupportedOperationException("T3 preorder not implemented");
     }
 
     /**
@@ -235,11 +267,85 @@ public final class BinarySearchTree<E> {
      */
     public List<E> postOrder() {
         // TODO T3 postorder: follow the task contract in the handout.
-        throw new UnsupportedOperationException("T3 postorder not implemented");
+        //get root and put in queue
+        //while it has a left,
+        List<E> result = new ArrayList<>(size);
+        ArrayDeque<Node<E>> stack1 = new ArrayDeque<>();
+        ArrayDeque<Node<E>> stack2 = new ArrayDeque<>();
+        Node<E> current = root;
+        Node<E> value = null;
+        if (root != null){
+            stack1.push(root);
+        }
+        while (!stack1.isEmpty()){
+            //pop stack
+            value = stack1.pop();
+            //put item into stack2
+            stack2.push(value);
+            //put left child into stack1
+            if (value.left !=null) {
+                stack1.push(value.left);
+            }
+            //put right child into stack1
+            if (value.right !=null) {
+                stack1.push(value.right);
+            }
+        }
+        while (!stack2.isEmpty()){
+            //pop stack2
+            //stack2.pop();
+            //put into result
+            result.add(stack2.pop().value);
+        }
+        return List.copyOf(result);
+        //throw new UnsupportedOperationException("T3 postorder not implemented");
     }
 
     private List<E> depthFirst(boolean reverse) {
-        throw new UnsupportedOperationException("T3 traversal helper");
+
+        List<E> result = new ArrayList<>(size);
+        ArrayDeque<Node<E>> stack = new ArrayDeque<>();
+        ArrayDeque<Node<E>> queue = new ArrayDeque<>();
+        Node<E> current = root;
+        Node<E> value = null;
+        if (root != null){
+            stack.push(root);
+        }
+        while (!stack.isEmpty()){
+            //pop stack
+            value = stack.pop();
+            //put item into queue
+            queue.offer(value);
+            //if reverse true
+            if (!reverse) {
+                //put right child into stack1
+                if (value.right != null) {
+                    stack.push(value.right);
+                }
+                //put left child into stack1
+                if (value.left != null) {
+                    stack.push(value.left);
+                }
+            }
+            else{
+                //put left child into stack1
+                if (value.left != null) {
+                    stack.push(value.left);
+                }
+                //put right child into stack1
+                if (value.right != null) {
+                    stack.push(value.right);
+                }
+            }
+        }
+        while (!queue.isEmpty()){
+            //pop stack2
+            //stack2.pop();
+            //put into result
+            result.add(queue.poll().value);
+        }
+        return List.copyOf(result);
+        //throw new UnsupportedOperationException("T3 traversal helper");
     }
 
     /**
@@ -249,7 +355,25 @@ public final class BinarySearchTree<E> {
      */
     public List<E> levelOrder() {
         // TODO T3 breadth first: follow the task contract in the handout.
-        throw new UnsupportedOperationException("T3 breadth first not implemented");
+        List<E> result = new ArrayList<>(size);
+        ArrayDeque<Node<E>> queue = new ArrayDeque<>();
+        Node<E> current = root;
+        //Node<E> value = null;
+        if (root != null){
+            queue.offer(root);
+        }
+        while(!queue.isEmpty()){
+            current = queue.poll();
+            result.add(current.value);
+            if(current.left !=null){
+                queue.offer(current.left);
+            }
+            if(current.right !=null){
+                queue.offer(current.right);
+            }
+        }
+        return List.copyOf(result);
+        //throw new UnsupportedOperationException("T3 breadth first not implemented");
     }
 
     /**
