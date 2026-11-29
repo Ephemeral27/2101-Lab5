@@ -110,9 +110,19 @@ public final class DoublyLinkedList<E> implements Iterable<E> {
      * @return removed element
      * @throws IndexOutOfBoundsException if the position is invalid
      */
+    
     public E removeAt(int index) {
-        // TODO T1 list unlink: follow the task contract in the handout.
-        throw new UnsupportedOperationException("T1 list unlink not implemented");
+    // TODO T1 list unlink: follow the task contract in the handout.
+    Objects.checkIndex(index, size);
+    Node<E> removed = node(index);
+    Node<E> predecessor = removed.previous;
+    Node<E> successor = removed.next;
+    if (predecessor == null) head = successor;
+    else predecessor.next = successor;
+    if (successor == null) tail = predecessor;
+    else successor.previous = predecessor;
+    size--;
+    return removed.value;
     }
 
     /**
