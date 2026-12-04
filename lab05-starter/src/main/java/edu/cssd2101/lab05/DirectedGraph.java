@@ -56,7 +56,7 @@ public final class DirectedGraph<V> {
      */
     public List<V> breadthFirst(V start) {
         // TODO T4 graph BFS: follow the task contract in the handout.
-        throw new UnsupportedOperationException("T4 graph BFS not implemented");
+    	return traverse(start, false);
     }
 
     /**
@@ -69,10 +69,53 @@ public final class DirectedGraph<V> {
      */
     public List<V> depthFirst(V start) {
         // TODO T4 graph DFS: follow the task contract in the handout.
-        throw new UnsupportedOperationException("T4 graph DFS not implemented");
+    	return traverse(start, true);
     }
 
     private List<V> traverse(V start, boolean depth) {
-        throw new UnsupportedOperationException("T4 traversal helper");
+    	Objects.requireNonNull(start);
+
+        if (!edges.containsKey(start)) {
+            throw new IllegalArgumentException("Starting vertex does not exist");
+        }
+
+        Set<V> discoveredVertices = new LinkedHashSet<>();
+        java.util.Deque<V> remainingVertices = new java.util.ArrayDeque<>();
+
+        remainingVertices.add(start);
+
+        if (depth) {
+            while (!remainingVertices.isEmpty()) {
+                V activeVertex = remainingVertices.removeLast();
+
+                if (discoveredVertices.add(activeVertex)) {
+                    List<V> connectedVertices = List.copyOf(edges.get(activeVertex));
+
+                    for (int position = connectedVertices.size() - 1;
+                         position >= 0; position--) {
+
+                        V nextVertex = connectedVertices.get(position);
+
+                        if (!discoveredVertices.contains(nextVertex)) {
+                            remainingVertices.addLast(nextVertex);
+                        }
+                    }
+                }
+            }
+        } else {
+            discoveredVertices.add(start);
+
+            while (!remainingVertices.isEmpty()) {
+                V activeVertex = remainingVertices.removeFirst();
+
+                for (V nextVertex : edges.get(activeVertex)) {
+                    if (discoveredVertices.add(nextVertex)) {
+                        remainingVertices.addLast(nextVertex);
+                    }
+                }
+            }
+        }
+
+        return List.copyOf(discoveredVertices);
     }
 }
