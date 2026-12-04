@@ -241,6 +241,49 @@ class StructuresTest {
         assertThrows(UnsupportedOperationException.class, () -> graph.breadthFirst("A").add("Z"));
     }
 
+
+    //T4 test: Checks shared destinations are not visited twice and that dfs respect insertion order
+    @Test
+    void graphTraversalWithSharedDestination() {
+        var graph = new DirectedGraph<String>();
+
+        graph.addEdge("A", "B");
+        graph.addEdge("A", "C");
+        graph.addEdge("B", "C");
+        graph.addEdge("B", "D");
+
+        assertEquals(List.of("A", "B", "C", "D"),
+                graph.breadthFirst("A"));
+
+        assertEquals(List.of("A", "B", "C", "D"),
+                graph.depthFirst("A"));
+    }
+
+
+    //T4 test: checks snapshot independance, immutability, and remaining invalid start cases
+    @Test
+    void graphTraversalSnapshotAndInvalidStarts() {
+        var graph = new DirectedGraph<String>();
+
+        graph.addEdge("A", "B");
+        var originalTraversal = graph.depthFirst("A");
+
+        graph.addEdge("B", "C");
+
+        assertEquals(List.of("A", "B"), originalTraversal);
+        assertEquals(List.of("A", "B", "C"), graph.depthFirst("A"));
+
+        assertThrows(UnsupportedOperationException.class,
+                () -> originalTraversal.add("D"));
+
+        assertThrows(NullPointerException.class,
+                () -> graph.depthFirst(null));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> graph.breadthFirst("missing"));
+    }
+
+
     @Test
     void mainRunsTheDocumentedTrace() {
         Main.main(new String[0]);
