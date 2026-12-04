@@ -81,4 +81,77 @@ class BaselineTest {
         assertEquals(1 + n * (n - 1) / 2, comparisons[0]);
         assertTrue(tree.checkInvariants());
     }
+    @Test
+    void linkedListModelTest() {
+        var list = new DoublyLinkedList<Integer>();
+        var model = new ArrayList<Integer>();
+        var random = new Random(210105);
+
+        for (int i = 0; i < 2500; i++) {
+            int operation = random.nextInt(9);
+            int value = random.nextInt(50);
+
+            switch (operation) {
+                case 0:
+                    list.addFirst(value);
+                    model.add(0, value);
+                    break;
+
+                case 1:
+                    list.addLast(value);
+                    model.add(value);
+                    break;
+
+                case 2:
+                    int insertIndex = random.nextInt(model.size() + 1);
+                    list.insert(insertIndex, value);
+                    model.add(insertIndex, value);
+                    break;
+
+                case 3:
+                    if (!model.isEmpty()) {
+                        int index = random.nextInt(model.size());
+                        assertEquals(model.remove(index), list.removeAt(index));
+                    }
+                    break;
+
+                case 4:
+                    if (!model.isEmpty()) {
+                        assertEquals(model.remove(0), list.removeFirst());
+                    }
+                    break;
+
+                case 5:
+                    if (!model.isEmpty()) {
+                        assertEquals(model.remove(model.size() - 1), list.removeLast());
+                    }
+                    break;
+
+                case 6:
+                    assertEquals(model.remove(Integer.valueOf(value)), list.remove(value));
+                    break;
+
+                case 7:
+                    assertEquals(model.contains(value), list.contains(value));
+                    assertEquals(model.indexOf(value), list.indexOf(value));
+                    break;
+
+                case 8:
+                    if (!model.isEmpty()) {
+                        int index = random.nextInt(model.size());
+                        assertEquals(model.get(index), list.get(index));
+                    }
+                    break;
+            }
+
+            assertEquals(model, list.forward());
+            assertEquals(model.size(), list.size());
+
+            var reversed = new ArrayList<>(model);
+            Collections.reverse(reversed);
+
+            assertEquals(reversed, list.backward());
+            assertTrue(list.checkInvariants());
+        }
+    }
 }
